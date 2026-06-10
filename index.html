@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAVAMAR | Hotel Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">KAVA<span>MAR</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#experiencia">Experiencia Smart</a></li>
+                    <li><a href="#ofertas">Offers</a></li>
+                    <li><a href="#habitaciones">Habitaciones</a></li>
+                    <li><a href="#contacto">Reservar y Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons" id="auth-header-container">
+                <button class="btn-auth-nav" onclick="abrirModalAuth('login')">Inicia sesión</button>
+                <button class="btn-auth-nav accent" onclick="abrirModalAuth('register')">Crear cuenta</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>El Futuro del Descanso Frente al Mar</h1>
+            <p class="slogan">"Donde la tecnología encuentra su marea"</p>
+            <p>Descubre el lujo automatizado y una experiencia completamente personalizada en KAVAMAR.</p>
+            <a href="#nosotros" class="btn-primary">Conócenos</a>
+        </div>
+    </section>
+
+    <section id="nosotros" class="about-section">
+        <div class="about-container">
+            <h2>Nuestra Identidad</h2>
+            <p class="about-description">
+                <strong>KAVAMAR</strong> es un concept hotelero disruptivo que fusiona la serenidad del pacífico mexicano con la ingeniería domótica de última generación. Nacemos con el propósito de redefinir la hospitalidad, ofreciendo estancias donde el entorno se adapta milimétricamente a las necesidades, ritmos de sueño y preferencias de cada huésped a través de inteligencia artificial avanzada.
+            </p>
+            
+            <div class="mvv-grid">
+                <div class="mvv-card">
+                    <h3>🎯 Misión</h3>
+                    <p>Proporcionar una experiencia de hospedaje excepcional y personalizada a través de la integración armónica de tecnología inteligente, lujo sostenible y un servicio intuitivo que anticipe los deseos de nuestros huéspedes, garantizando el máximo confort y privacidad.</p>
+                </div>
+                <div class="mvv-card">
+                    <h3>👁️ Visión</h3>
+                    <p>Ser reconocidos para el año 2030 como el ecosistema hotelero inteligente líder en las costas mexicanas, destacando por nuestra innovación tecnológica constante, nuestro modelo de hospitalidad automatizada y el compromiso con la eficiencia energética.</p>
+                </div>
+            </div>
+
+            <div class="values-objectives-container">
+                <div class="column-box">
+                    <h3>💎 Valores Fundamentales</h3>
+                    <ul class="styled-list">
+                        <li><strong>Innovación Intuitiva:</strong> Diseñamos tecnología que simplifica la vida, no que la complica.</li>
+                        <li><strong>Hospitalidad Concienzuda:</strong> Cuidamos cada detalle de tu estancia con rigor, calidez y precisión.</li>
+                        <li><strong>Sostenibilidad Eficiente:</strong> Automatizamos el uso de recursos para minimizar el impacto ambiental.</li>
+                        <li><strong>Seguridad de Vanguardia:</strong> Ciframos tus datos y protegemos tu espacio con los estándares más altos.</li>
+                    </ul>
+                </div>
+                <div class="column-box">
+                    <h3>🚀 Objetivos Estratégicos</h3>
+                    <ul class="styled-list">
+                        <li>Alcanzar un 98% de satisfacción automatizada en el check-in digital durante el primer año.</li>
+                        <li>Reducir la huella de carbono del edificio en un 35% mediante sistemas inteligentes de climatización e iluminación.</li>
+                        <li>Garantizar que el 100% de nuestras suites operen de manera independiente con comandos de voz adaptativos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="services">
+        <h2>Experiencia Inteligente</h2>
+        <p>Tecnología de vanguardia diseñada para tu comodidad absoluta.</p>
+        
+        <div class="services-grid">
+            <div class="card">
+                <div class="card-icon">🔑</div>
+                <h3>Check-in Digital</h3>
+                <p>Olvídate de las filas. Accede a tu habitación directamente desde tu smartphone de forma segura y rápida.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎛️</div>
+                <h3>Automatización Total</h3>
+                <p>Controla la iluminación, las persianas y el clima de tu habitación con simples comandos de voz o desde la app del hotel.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>Asistente Virtual</h3>
+                <p>Un sistema de inteligencia artificial integrado en tu suite listo para atender tus peticiones de room service y guías locales.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ofertas" class="offers">
+        <h2>Ofertas y Temporadas Especiales</h2>
+        <p>Aprovecha los mejores precios cumpliendo con los requisitos mínimos de estancia en cualquiera de nuestras suites.</p>
+        
+        <div class="offers-grid">
+            <div class="offer-card" id="card-oferta-fin">
+                <div class="badge-offer">Fin de Semana</div>
+                <h3>Escapada Tecnológica Corta</h3>
+                <p>Disfruta de una estancia exprés en la habitación de tu preferencia. Recibe un descuento especial aplicable únicamente si reserva **exactamente 3 noches o más**.</p>
+                <div class="offer-price">15% de Descuento (Mínimo 3 noches)</div>
+                <button class="btn-offer-action" onclick="activarIntencionOferta('Escapada Corta', 0.15, 3)">Vincular a mi Reserva</button>
+            </div>
+            <div class="offer-card" id="card-oferta-larga">
+                <div class="badge-offer">Estancia Larga</div>
+                <h3>Cyber Conectividad Prolongada</h3>
+                <p>Ideal para vacaciones extendidas o home office frente al mar. Válido para cualquier suite de nuestra lista, aplicable únicamente si tu estancia es de **más de 5 noches**.</p>
+                <div class="offer-price">25% de Descuento (Más de 5 noches)</div>
+                <button class="btn-offer-action" onclick="activarIntencionOferta('Estancia Prolongada', 0.25, 6)">Vincular a mi Reserva</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="habitaciones" class="rooms">
+        <h2>Nuestras Suites Inteligentes</h2>
+        <p>Espacios minimalistas equipados con la máxima tecnología de confort. Selecciona la que mejor se adapte a tus acompañantes.</p>
+
+        <div class="rooms-grid">
+            <div class="room-card card-1">
+                <div class="room-info">
+                    <div class="room-capacity">👥 Capacidad: Hasta 2 personas</div>
+                    <h3>Smart Ocean Suite</h3>
+                    <p class="room-description">Cama King Size, vista panorámica frontal al océano, sistema de audio envolvente automatizado y persianas motorizadas sincronizadas con tu ritmo de sueño.</p>
+                    <div class="room-amenities">
+                        <span>• Wi-Fi 5E</span>
+                        <span>• Smart TV 65"</span>
+                        <span>• Cerradura Digital</span>
+                    </div>
+                    <span class="price" data-base-price="4900">$4,900 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Smart Ocean Suite', 4900, 2)">Seleccionar Suite</button>
+                </div>
+            </div>
+            <div class="room-card card-2">
+                <div class="room-info">
+                    <div class="room-capacity">👨‍👩‍👦 Capacidad: Hasta 3 personas</div>
+                    <h3>Kavamar Deluxe</h3>
+                    <p class="room-description">Terraza privada con camastros, una cama King Size y una individual oculta, jacuzzi inteligente programable desde la app y control de ambiente por reconocimiento de voz.</p>
+                    <div class="room-amenities">
+                        <span>• Jacuzzi Domótico</span>
+                        <span>• Climatización IA</span>
+                        <span>• Minibar Inteligente</span>
+                    </div>
+                    <span class="price" data-base-price="7800">$7,800 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Kavamar Deluxe', 7800, 3)">Seleccionar Suite</button>
+                </div>
+            </div>
+            <div class="room-card card-3">
+                <div class="room-info">
+                    <div class="room-capacity">👨‍👩‍👧‍👦 Capacidad: Hasta 4 personas</div>
+                    <h3>Cyber Penthouse</h3>
+                    <p class="room-description">Piso privado con dos habitaciones independientes (camas King Size), domótica avanzada integral, cristales electrocrómicos de privacidad interactiva y sala de cine privada.</p>
+                    <div class="room-amenities">
+                        <span>• Cine Privado</span>
+                        <span>• Cristales Inteligentes</span>
+                        <span>• 2 Baños Completos</span>
+                    </div>
+                    <span class="price" data-base-price="12500">$12,500 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Cyber Penthouse', 12500, 4)">Seleccionar Suite</button>
+                </div>
+            </div>
+            <div class="room-card card-4">
+                <div class="room-info">
+                    <div class="room-capacity">👥 Capacidad: Hasta 2 personas</div>
+                    <h3>Tech Wellness Villa</h3>
+                    <p class="room-description">Diseño enfocado al bienestar físico. Espejos inteligentes de entrenamiento guiado, colchón bioclimático adaptativo con masaje y tina de hidromasaje automatizada con cromoterapia.</p>
+                    <div class="room-amenities">
+                        <span>• Espejo Fitness</span>
+                        <span>• Cromoterapia</span>
+                        <span>• Colchón Ergonómico</span>
+                    </div>
+                    <span class="price" data-base-price="9200">$9,200 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Tech Wellness Villa', 9200, 2)">Seleccionar Suite</button>
+                </div>
+            </div>
+            <div class="room-card card-5">
+                <div class="room-info">
+                    <div class="room-capacity">👥 Capacidad: Hasta 2 personas</div>
+                    <h3>Aqua Control Suite</h3>
+                    <p class="room-description">Suite con alberca interior cuyo flujo y temperatura se configuran desde la aplicación móvil. Cuenta con iluminación subacuática rítmica y deshumidificación inteligente.</p>
+                    <div class="room-amenities">
+                        <span>• Alberca Domótica</span>
+                        <span>• Audio Subacuático</span>
+                        <span>• Clima Inteligente</span>
+                    </div>
+                    <span class="price" data-base-price="8500">$8,500 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Aqua Control Suite', 8500, 2)">Seleccionar Suite</button>
+                </div>
+            </div>
+            <div class="room-card card-6">
+                <div class="room-info">
+                    <div class="room-capacity">👨‍👩‍👦 Capacidad: Hasta 3 personas</div>
+                    <h3>Quantum Executive Room</h3>
+                    <p class="room-description">Optimizado para nómadas digitales avanzados. Estación de trabajo ergonómica automatizada, conectividad de respaldo satelital y aislamiento acústico activo en muros.</p>
+                    <div class="room-amenities">
+                        <span>• Red Satelital</span>
+                        <span>• Escritorio Smart</span>
+                        <span>• Cancelación Ruido</span>
+                    </div>
+                    <span class="price" data-base-price="6200">$6,200 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Quantum Executive Room', 6200, 3)">Seleccionar Suite</button>
+                </div>
+            </div>
+            <div class="room-card card-7">
+                <div class="room-info">
+                    <div class="room-capacity">👨‍👩‍👧‍👦 Capacidad: Hasta 4 personas</div>
+                    <h3>Biometric Family Space</h3>
+                    <p class="room-description">Ingreso mediante reconocimiento facial para toda la familia. Ajustes de seguridad automatizados en balcones y pisos térmicos regulables por zonas.</p>
+                    <div class="room-amenities">
+                        <span>• Face ID Grupal</span>
+                        <span>• Piso Térmico</span>
+                        <span>• Alertas de Proximidad</span>
+                    </div>
+                    <span class="price" data-base-price="10500">$10,500 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Biometric Family Space', 10500, 4)">Seleccionar Suite</button>
+                </div>
+            </div>
+            <div class="room-card card-8">
+                <div class="room-info">
+                    <div class="room-capacity">👥 Capacidad: Hasta 2 personas</div>
+                    <h3>Solar Eclipse Studio</h3>
+                    <p class="room-description">Alimentado por celdas fotovoltaicas transparentes integradas en ventanas. Sistema interno de visualización de eficiencia energética en tiempo real.</p>
+                    <div class="room-amenities">
+                        <span>• Vidrio Solar</span>
+                        <span>• Eco-Dashboard</span>
+                        <span>• Luz Auto-Regulable</span>
+                    </div>
+                    <span class="price" data-base-price="5400">$5,400 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Solar Eclipse Studio', 5400, 2)">Seleccionar Suite</button>
+                </div>
+            </div>
+            <div class="room-card card-9">
+                <div class="room-info">
+                    <div class="room-capacity">👥 Capacidad: Hasta 2 personas</div>
+                    <h3>Atmosphere Zen Lounge</h3>
+                    <p class="room-description">Control integral de pureza de aire mediante filtros HEPA de nivel hospitalario y difusor inteligente de aromaterapia calibrado según tu nivel de estrés detectado.</p>
+                    <div class="room-amenities">
+                        <span>• Filtro HEPA</span>
+                        <span>• Aromaterapia IA</span>
+                        <span>• Presión Positiva</span>
+                    </div>
+                    <span class="price" data-base-price="7100">$7,100 MXN / Noche</span>
+                    <button class="btn-book" onclick="seleccionarHabitacion('Atmosphere Zen Lounge', 7100, 2)">Seleccionar Suite</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="booking">
+        <div class="booking-container">
+            <div class="booking-info">
+                <h2>Finaliza tu Reservación</h2>
+                <p>Completa tus datos personales y de pago. Nuestro ecosistema procesará tu confirmación inmediatamente de manera concienzuda y cifrada.</p>
+                
+                <div class="promo-box" id="promo-status">
+                    💡 Crea una cuenta o inicia sesión para obtener un 10% de descuento automático en tu reservación.
+                </div>
+                
+                <div class="promo-box activated hidden" id="offer-status" style="margin-top: 15px;"></div>
+
+                <div class="contact-details-box">
+                    <h3>📍 Canales de Contacto Directo</h3>
+                    <p><strong>Dirección:</strong> Av. de los Prototipos Cíber-Sustentables #404, Zona Costera Playa Zicatela, C.P. 70934, Puerto Escondido, Oaxaca, México</p>
+                    <p><strong>📞 Teléfono Principal:</strong> +52 (5624) 671-493</p>
+                    <p><strong>✉️ Correo Electrónico:</strong> hotelkavamar@gmail.com</p>
+                    <p><strong>🕒 Horarios de Atención:</strong>
+                        <br>• Recepción Digital y Concierge IA: 24 Horas / 7 Días.
+                        <br>• Soporte Técnico e Infraestructura: Lun a Dom | 07:00 AM - 11:00 PM.
+                    </p>
+                    <p class="social-links-text"><strong>🌐 Síguenos en Redes Sociales:</strong>
+                        <br><span>• Instagram: Hotel.kavamar</span>
+                        <br><span>• Facebook: /KavamarHotel</span>
+                        <br><span>• TikTok: KavamarResort</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="booking-form">
+                <form id="form-reserva">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="habitacion">Habitación Seleccionada</label>
+                        <input type="text" id="habitacion" readonly placeholder="Selecciona una habitación arriba" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="huespedes">Número de Personas</label>
+                            <select id="huespedes" required>
+                                <option value="" disabled selected>Elige los huéspedes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha-entrada">Fecha de Entrada</label>
+                            <input type="date" id="fecha-entrada" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha-salida">Fecha de Salida</label>
+                            <input type="date" id="fecha-salida" required>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-section">
+                        <h4>Detalles de Pago Seguro</h4>
+                        <div class="form-group">
+                            <label for="tarjeta">Número de Tarjeta</label>
+                            <input type="text" id="tarjeta" required placeholder="0000 0000 0000 0000" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="exp">Vencimiento</label>
+                                <input type="text" id="exp" required placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="password" id="cvv" required placeholder="000" maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-summary">
+                        <div class="summary-line"><span>Precio por Noche:</span> <span id="summary-price-night">$0 MXN</span></div>
+                        <div class="summary-line"><span>Total de Noches:</span> <span id="summary-nights">0</span></div>
+                        <div class="summary-line"><span>Subtotal Base:</span> <span id="summary-base">$0 MXN</span></div>
+                        <div class="summary-line text-discount" id="summary-discount-row"><span>Descuento Cuenta (10%):</span> <span id="summary-discount">-$0 MXN</span></div>
+                        <div class="summary-line text-discount hidden" id="summary-offer-row"><span>Cupón Oferta Especial:</span> <span id="summary-offer">-$0 MXN</span></div>
+                        <div class="summary-line text-discount hidden" id="summary-presentacion-row" style="color: green;"><span>Descuento Presentación (10%):</span> <span id="summary-presentacion">-$0 MXN</span></div>
+                        <hr>
+                        <div class="summary-line total-line"><span>Total a Pagar:</span> <span id="summary-total">$0 MXN</span></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Confirmar Pago y Reservar</button>
+                </form>
+                <div id="mensaje-exito" class="hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="modal-genius">
+        <div class="modal-content genius-pop">
+            <button class="close-modal" onclick="cerrarModalGenius()">&times;</button>
+            <div class="genius-logo">KAVA<span>MAR</span> Club</div>
+            <h3>Inicia sesión y ahorra</h3>
+            <p>Inicia sesión y <strong>ahorra un 10% o más</strong> uniéndote gratis al programa de fidelización tecnológica de KAVAMAR.</p>
+            <button class="btn-modal-action" onclick="transformarAuthModal('login')">Inicia sesión o crea una cuenta</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="modal-auth">
+        <div class="modal-content auth-pop">
+            <button class="close-modal" onclick="cerrarModalAuth()">&times;</button>
+            <h3 id="auth-title">Iniciar Sesión</h3>
+            
+            <div id="auth-error-msg" class="auth-error-box hidden"></div>
+
+            <form id="form-auth">
+                <div class="form-group hidden" id="group-auth-username">
+                    <label for="auth-username">Nombre de Usuario</label>
+                    <input type="text" id="auth-username" placeholder="Elige tu alias único (ej. lulu99)">
+                </div> 
+                <div class="form-group">
+                    <label for="auth-email">Correo Electrónico</label>
+                    <input type="email" id="auth-email" required placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="auth-password">Contraseña</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit" id="btn-auth-submit">Ingresar</button>
+            </form>
+            <p class="switch-auth-text" id="switch-auth-p">
+                ¿No tienes cuenta? <a href="#" onclick="cambiarModoAuth('register')">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="modal-legal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 9999; display: flex; justify-content: center; align-items: center;">
+        <div style="background-color: #ffffff; padding: 25px; border-radius: 8px; width: 85%; max-width: 600px; max-height: 75vh; overflow-y: auto; position: relative; font-family: sans-serif; color: #1e293b; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+            <span onclick="cerrarModalLegal()" style="position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: #64748b; font-weight: bold;">&times;</span>
+            <div id="legal-text-container"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">KAVA<span>MAR</span></div>
+                <p>"Donde la tecnología encuentra su marea"</p>
+            </div>
+            <div class="footer-contact-summary">
+                <p>📍 Puerto Escondido, Oaxaca, México | 📞 +52 (5624) 671-493</p>
+                <p>📸 IG: Hotel.kavamar | 💻 Correo: hotelkavamar@gmail.com</p>
+            </div>
+        </div>
+        <hr class="footer-hr">
+        <p>
+            <a href="#" onclick="abrirModalLegal('privacidad')" style="color: #0d9488; text-decoration: none; font-weight: bold; margin: 0 10px;">Aviso de Privacidad</a> | 
+            <a href="#" onclick="abrirModalLegal('terminos')" style="color: #0d9488; text-decoration: none; font-weight: bold; margin: 0 10px;">Términos y Condiciones</a>
+        </p>
+        <p>&copy; 2026 KAVAMAR Hotel Inteligente. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
